@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Đánh giá bảo mật: kiểm định độc lập trước khi cho người khác dùng
 
-Phương pháp lấy từ skill `security-review` của Claude Code, viết lại cho người không viết code. Tinh thần giữ nguyên: **chỉ báo lỗ
+Viết cho người không viết code. Tinh thần: **chỉ báo lỗ
 hổng khai thác được thật; thà bỏ sót lỗi lý thuyết còn hơn báo tràn lan.** Báo bằng tiếng Việt, lời thường. Bước này **chưa sửa
 gì**.
 
