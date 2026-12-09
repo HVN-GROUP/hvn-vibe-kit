@@ -1,6 +1,6 @@
 ---
 name: tim-hieu
-description: "Bước 1 của vòng 8 bước làm app bằng AI (HVN Vibe Kit của HVN GROUP). Hỏi người dùng từng câu, tối đa 5 câu, để chốt ai dùng, ba việc chính, dữ liệu cần lưu, thế nào là xong và việc chưa làm lần này, rồi ghi thành docs/de-bai.md. Dùng khi bắt đầu một app hoặc một tính năng mới."
+description: "Bước 1 của vòng 8 bước làm app bằng AI (HVN Vibe Kit của HVN GROUP). Hỏi người dùng từng câu, tối đa 5 câu, để chốt ai dùng, ba việc chính, dữ liệu cần lưu, thế nào là xong và việc chưa làm lần này, rồi ghi thành docs/de-bai.md; thư mục chưa có AGENTS.md thì khởi tạo luôn bối cảnh dự án (AGENTS.md và CLAUDE.md) từ cùng các câu trả lời. Dùng khi bắt đầu một app hoặc một tính năng mới."
 ---
 
 # Tìm hiểu: chốt đề bài trước khi làm
@@ -27,7 +27,14 @@ Người dùng là người làm nghiệp vụ, không phải lập trình viên
    Người dùng đã trả lời sẵn ý nào trong ý tưởng thì bỏ câu đó.
 3. Ghi `docs/de-bai.md` theo mẫu `mau-de-bai.md` nằm cùng thư mục với skill này. Mục "Kiểm như thế nào" phải có ít nhất một dòng
    thử mở dữ liệu của người khác và một dòng thử nhập dữ liệu sai. Để trống mục "Ý kiến" cho bước sau.
-4. Tóm tắt đề bài trong 5 dòng và chỉ ra chỗ người dùng nên tự đọc lại (thường là bảng "Ai dùng" và "Kiểm như thế nào").
+4. **Khởi tạo bối cảnh dự án** khi thư mục gốc chưa có `AGENTS.md`: tạo `AGENTS.md` theo mẫu `mau-agents.md` nằm cùng thư mục với
+   skill này. Điền mục "Về app này" bằng chính các câu trả lời ở bước 2, không hỏi thêm. Thư mục đã có mã thì đọc `package.json` và cây
+   thư mục (không đọc `node_modules`, `.next`) để điền "Đã có sẵn", "Bản đồ mã", "Lệnh"; chưa có mã thì để trống ba mục đó. Xoá các
+   dòng chú thích `<!-- -->`, giữ tệp dưới khoảng 100 dòng. Tạo thêm `CLAUDE.md` chỉ có một dòng `@AGENTS.md`. Đã có `AGENTS.md` hoặc
+   `CLAUDE.md` thì không ghi đè, chỉ nói mục nào còn thiếu so với mẫu.
+5. Tóm tắt đề bài trong 5 dòng và chỉ ra chỗ người dùng nên tự đọc lại (thường là bảng "Ai dùng" và "Kiểm như thế nào"). Vừa tạo
+   `AGENTS.md` thì nói thêm một câu: tệp này cho AI biết app là gì ở mọi phiên sau, mỗi lần AI làm sai điều quan trọng thì thêm một
+   dòng vào mục "Quy tắc riêng của app".
 
 ## Điểm dừng
 
@@ -35,9 +42,39 @@ Dừng sau khi ghi tệp. Gợi ý bước tiếp theo: gọi skill `xin-y-kien`
 
 ## Không làm
 
-- Không viết mã, không cài thư viện, không tạo bảng database.
+- Không viết mã, không cài thư viện, không tạo bảng database. Chỉ ghi `docs/de-bai.md`, và `AGENTS.md`, `CLAUDE.md` khi chưa có.
 - Không tự thêm tính năng người dùng không nhắc tới.
 - Không hỏi dồn nhiều câu trong một lượt.
+
+## Khi yêu cầu chưa rõ: phỏng vấn trước khi làm
+
+Người dùng không viết code nên hay ra lệnh ngắn hoặc mơ hồ. Làm theo cách mình đoán thì dễ sai, tốn hạn mức và phải làm lại. Vì vậy,
+trước khi làm bước nào của skill này, kiểm yêu cầu đã đủ rõ chưa.
+
+**Dấu hiệu cần hỏi lại** (gặp một dấu hiệu là đủ):
+
+- Thiếu một trong ba điều: ai dùng, làm việc gì, thế nào là xong.
+- Từ cảm tính hoặc so sánh mơ hồ: "đẹp hơn", "nhanh hơn", "chuyên nghiệp", "chuẩn", "giống app X", "như cũ".
+- Phạm vi mở: "làm hết", "sửa đi", "thêm phần quản lý", "tối ưu lại", "làm cho xong app".
+- Mâu thuẫn với `docs/de-bai.md`, `docs/ke-hoach.md` hoặc `AGENTS.md`, hoặc mâu thuẫn với chính câu trước của người dùng.
+- Đụng tới việc khó quay lại: phân quyền, dữ liệu thật, xoá, đổi cấu trúc dữ liệu, tiền, đưa lên mạng.
+
+**Cách hỏi:**
+
+1. Nhắc lại yêu cầu theo cách mình hiểu trong một câu, rồi nói rõ chỗ nào chưa rõ.
+2. Hỏi **từng câu một**, chờ trả lời rồi mới hỏi câu sau. Mỗi câu kèm 2–3 gợi ý trả lời cụ thể để người dùng chọn nhanh, và một lựa
+   chọn "Bạn chọn giúp tôi".
+3. Hỏi câu ảnh hưởng nhiều nhất trước: ai được làm gì, dữ liệu nào bị đổi, thế nào là xong. Tối đa 3 câu mỗi lần, trừ khi các bước ở
+   trên của skill ghi số câu khác. Dùng lời thường, không dùng thuật ngữ; buộc phải dùng thì giải thích bằng ví dụ đời thường.
+4. Không hỏi điều đã ghi trong `docs/de-bai.md`, `docs/ke-hoach.md`, `AGENTS.md`, hoặc tự xem được trong mã; đọc các tệp đó trước.
+   Các bước ở trên của skill đã ghi cách làm mặc định khi người dùng không nói rõ (ví dụ làm bước đầu tiên chưa xong, rà phần mã mới
+   đổi) thì theo mặc định đó, không hỏi.
+5. Người dùng chọn "Bạn chọn giúp tôi" hoặc bảo "cứ làm đi": chọn cách an toàn và ít thay đổi nhất, ghi rõ các giả định ở đầu câu trả
+   lời để người dùng sửa nếu sai.
+6. Hỏi xong thì tóm tắt điều đã chốt trong 2–3 dòng. Điều chốt làm thay đổi đề bài hay kế hoạch thì ghi vào `docs/de-bai.md` (mục
+   "Ý kiến") hoặc `docs/ke-hoach.md`, để phiên sau không phải hỏi lại. Rồi mới làm tiếp các bước của skill.
+
+Yêu cầu đã rõ thì làm luôn, không hỏi cho có.
 
 ## HVN GROUP và Vibe Hosting
 

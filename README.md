@@ -17,6 +17,22 @@ AI tự tải và cài. Máy hỏi xin phép tải tệp hay ghi tệp thì bấ
 
 Cập nhật bản mới: dán lại đúng câu trên.
 
+## Khởi tạo bối cảnh cho app mới (AGENTS.md, CLAUDE.md)
+
+Mỗi app nên có tệp `AGENTS.md` (Codex đọc) và `CLAUDE.md` (Claude đọc, chỉ có một dòng `@AGENTS.md`) ở thư mục gốc. Tệp này cho AI
+biết app là gì, ai dùng, ai được làm gì, tệp nào làm việc gì và cách làm việc với bạn; AI đọc lại ở đầu mỗi phiên. Gọi
+`/tim-hieu <ý tưởng>` (Codex: `$tim-hieu`) trong thư mục chưa có tệp này thì AI tự tạo cùng đề bài. Muốn tạo riêng, dán:
+
+```text
+Khởi tạo bối cảnh dự án cho thư mục này theo mẫu https://raw.githubusercontent.com/HVN-GROUP/hvn-vibe-kit/main/tai-lieu/mau-AGENTS.md:
+hỏi tôi từng câu, tối đa 4 câu, để điền mục "Về app này"; thư mục đã có mã thì đọc package.json và cây thư mục để điền "Đã có sẵn",
+"Bản đồ mã", "Lệnh". Ghi AGENTS.md (dưới khoảng 100 dòng, xoá dòng chú thích) và CLAUDE.md chỉ có một dòng @AGENTS.md; tệp đã có
+thì không ghi đè. Đọc lại mục "Về app này" cho tôi duyệt. Chưa viết mã.
+```
+
+Mẫu: [`tai-lieu/mau-AGENTS.md`](tai-lieu/mau-AGENTS.md), [`tai-lieu/mau-CLAUDE.md`](tai-lieu/mau-CLAUDE.md). Ví dụ đã điền đủ cho
+một app đơn nghỉ phép: [`tai-lieu/vi-du-AGENTS.md`](tai-lieu/vi-du-AGENTS.md).
+
 ## Tám skill
 
 | Bước | Skill | Gọi trong Claude | Gọi trong Codex | Kết quả |

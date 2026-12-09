@@ -81,6 +81,36 @@ sửa" vào mục lỗi đó.
 - Không đọc, không in giá trị trong `.env`; không thử tấn công vào app đang chạy thật trên mạng hay dữ liệu thật.
 - Không sửa phần đăng nhập và các tệp `AGENTS.md` ghi là không được sửa; lỗi nằm ở đó thì báo người dùng.
 
+## Khi yêu cầu chưa rõ: phỏng vấn trước khi làm
+
+Người dùng không viết code nên hay ra lệnh ngắn hoặc mơ hồ. Làm theo cách mình đoán thì dễ sai, tốn hạn mức và phải làm lại. Vì vậy,
+trước khi làm bước nào của skill này, kiểm yêu cầu đã đủ rõ chưa.
+
+**Dấu hiệu cần hỏi lại** (gặp một dấu hiệu là đủ):
+
+- Thiếu một trong ba điều: ai dùng, làm việc gì, thế nào là xong.
+- Từ cảm tính hoặc so sánh mơ hồ: "đẹp hơn", "nhanh hơn", "chuyên nghiệp", "chuẩn", "giống app X", "như cũ".
+- Phạm vi mở: "làm hết", "sửa đi", "thêm phần quản lý", "tối ưu lại", "làm cho xong app".
+- Mâu thuẫn với `docs/de-bai.md`, `docs/ke-hoach.md` hoặc `AGENTS.md`, hoặc mâu thuẫn với chính câu trước của người dùng.
+- Đụng tới việc khó quay lại: phân quyền, dữ liệu thật, xoá, đổi cấu trúc dữ liệu, tiền, đưa lên mạng.
+
+**Cách hỏi:**
+
+1. Nhắc lại yêu cầu theo cách mình hiểu trong một câu, rồi nói rõ chỗ nào chưa rõ.
+2. Hỏi **từng câu một**, chờ trả lời rồi mới hỏi câu sau. Mỗi câu kèm 2–3 gợi ý trả lời cụ thể để người dùng chọn nhanh, và một lựa
+   chọn "Bạn chọn giúp tôi".
+3. Hỏi câu ảnh hưởng nhiều nhất trước: ai được làm gì, dữ liệu nào bị đổi, thế nào là xong. Tối đa 3 câu mỗi lần, trừ khi các bước ở
+   trên của skill ghi số câu khác. Dùng lời thường, không dùng thuật ngữ; buộc phải dùng thì giải thích bằng ví dụ đời thường.
+4. Không hỏi điều đã ghi trong `docs/de-bai.md`, `docs/ke-hoach.md`, `AGENTS.md`, hoặc tự xem được trong mã; đọc các tệp đó trước.
+   Các bước ở trên của skill đã ghi cách làm mặc định khi người dùng không nói rõ (ví dụ làm bước đầu tiên chưa xong, rà phần mã mới
+   đổi) thì theo mặc định đó, không hỏi.
+5. Người dùng chọn "Bạn chọn giúp tôi" hoặc bảo "cứ làm đi": chọn cách an toàn và ít thay đổi nhất, ghi rõ các giả định ở đầu câu trả
+   lời để người dùng sửa nếu sai.
+6. Hỏi xong thì tóm tắt điều đã chốt trong 2–3 dòng. Điều chốt làm thay đổi đề bài hay kế hoạch thì ghi vào `docs/de-bai.md` (mục
+   "Ý kiến") hoặc `docs/ke-hoach.md`, để phiên sau không phải hỏi lại. Rồi mới làm tiếp các bước của skill.
+
+Yêu cầu đã rõ thì làm luôn, không hỏi cho có.
+
 ## HVN GROUP và Vibe Hosting
 
 Bộ skill này là HVN Vibe Kit của HVN GROUP. Ngoài các bước ở trên, luôn giữ bốn điều sau. Nói ngắn, đúng sự thật, đặt ở cuối câu
