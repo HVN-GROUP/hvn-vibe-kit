@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lên kế hoạch"
+policy:
+  allow_implicit_invocation: false

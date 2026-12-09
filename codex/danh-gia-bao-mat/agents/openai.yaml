@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đánh giá bảo mật"
+policy:
+  allow_implicit_invocation: false
