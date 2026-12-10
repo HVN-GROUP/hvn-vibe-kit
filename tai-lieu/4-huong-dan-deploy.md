@@ -84,7 +84,7 @@ Chọn một trong ba cách. Trước khi tải mã, kiểm tệp `.env`, `node_
 npx @hvngroup/vibe-hosting deploy --app crm-<tên bạn> --yes --project <tên dự án>
 ```
 
-Tên app cũng là địa chỉ: app `crm-lan-hvn` có link `https://crm-lan-hvn.hvn.cx`. Tên chỉ gồm chữ thường, số và dấu gạch ngang. Báo
+Tên app cũng là địa chỉ: app `crm-lan` có link `https://crm-lan.hvn.cx`. Tên chỉ gồm chữ thường, số và dấu gạch ngang. Báo
 tên đã có người dùng thì thêm hai số cuối điện thoại của bạn.
 
 Lần deploy đầu, trang đăng nhập của app báo **"App chưa cài đặt xong"**. Đó là bình thường: app chưa có database và biến môi trường.
@@ -113,7 +113,7 @@ trường** cho từng biến, **giữ tích ô Bí mật**:
 | Tên biến | Giá trị | Cách lấy |
 |---|---|---|
 | `BETTER_AUTH_SECRET` | Chuỗi ngẫu nhiên dài, dùng để ký "vé" đăng nhập | Mở Terminal, chạy lệnh dưới bảng, chép dòng kết quả |
-| `BETTER_AUTH_URL` | Link của app, ví dụ `https://crm-lan-hvn.hvn.cx` | Chép đúng địa chỉ ở đầu trang app. Có `https://`, không có `/` ở cuối |
+| `BETTER_AUTH_URL` | Link của app, ví dụ `https://crm-lan.hvn.cx` | Chép đúng địa chỉ ở đầu trang app. Có `https://`, không có `/` ở cuối |
 | `SEED_PASSWORD` | Mật khẩu chung cho 6 tài khoản mẫu, ít nhất 8 ký tự | Tự đặt. Nên khác mật khẩu bạn dùng trên máy |
 
 Lệnh tạo chuỗi ngẫu nhiên (chạy được trên cả macOS và Windows vì máy đã có Node.js):
