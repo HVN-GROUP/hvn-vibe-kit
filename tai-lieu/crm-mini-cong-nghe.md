@@ -20,16 +20,24 @@ AI (deploy, `security_check`, tạo database, đọc log). Mọi cấu hình ph�
 
 ## Công nghệ (đã chọn, không đổi)
 
-- Next.js 16.5.0 (App Router, TypeScript, Server Actions), React 19.3.1, Tailwind CSS 4.3.3. Giao diện viết thẳng bằng Tailwind, không
-  cài thêm bộ thành phần giao diện.
-- Database: Drizzle ORM 0.45 với `@electric-sql/pglite` 0.6 (trên máy) và `pg` 8 (khi có `DATABASE_URL`); `drizzle-kit` 0.31 sinh
-  migration, app tự chạy migration khi khởi động.
-- Đăng nhập: Better Auth 1.7 (email và mật khẩu). Tài khoản lấy từ sheet "Nhân viên", mật khẩu chung lấy từ `SEED_PASSWORD` (chỉ cho dữ
-  liệu thử).
-- Đọc Excel: `read-excel-file` 9. Không dùng `exceljs`, `xlsx` (kéo theo gói có lỗ hổng).
+Cài đúng các bản dưới (ghi chính xác số bản trong `package.json`, không dùng `^`), đã chạy thử cùng nhau và không có cảnh báo lỗ hổng:
+
+| Thư viện | Bản | Dùng cho |
+|---|---|---|
+| `next`, `eslint-config-next` | 16.5.0 | App Router, TypeScript, Server Actions |
+| `react`, `react-dom` | 19.3.1 | Giao diện |
+| `tailwindcss`, `@tailwindcss/postcss` | 4.3.3 | Giao diện viết thẳng bằng Tailwind, không cài thêm bộ thành phần giao diện |
+| `drizzle-orm` / `drizzle-kit` | 0.45.4 / 0.31.11 | Database; drizzle-kit sinh migration, app tự chạy migration khi khởi động |
+| `@electric-sql/pglite` | 0.6.1 | Database trên máy khi chưa có `DATABASE_URL` |
+| `pg` | 8.23.1 | PostgreSQL của Vibe Hosting khi có `DATABASE_URL` |
+| `better-auth` | 1.7.29 | Đăng nhập email và mật khẩu. Không dùng các bản 1.7 cũ hơn (bản 1.7.0 có lỗ hổng mức nghiêm trọng) |
+| `read-excel-file` | 9.3.24 | Đọc tệp Excel. Không dùng `exceljs`, `xlsx` (kéo theo gói có lỗ hổng) |
+| `typescript` | 5 | Kiểm kiểu |
+
+- Tài khoản lấy từ sheet "Nhân viên", mật khẩu chung lấy từ biến `SEED_PASSWORD` (chỉ cho dữ liệu thử).
 - Tạo dự án ngay trong thư mục này bằng cách tự viết `package.json` và các tệp cần thiết. Không chạy `create-next-app` (lệnh đó đòi thư
-  mục trống và tự sinh `AGENTS.md` đè lên tệp này). Cài thư viện bằng `npm install --prefer-offline`: máy đã tải sẵn các thư viện trên
-  lúc chuẩn bị, nên cài nhanh cả khi mạng yếu.
+  mục trống và tự sinh `AGENTS.md` đè lên tệp bối cảnh). Cài thư viện bằng `npm install --prefer-offline`: máy đã tải sẵn các thư viện
+  trên lúc chuẩn bị, nên cài nhanh cả khi mạng yếu.
 
 ## Bẫy đã biết (đã gặp khi dựng thử, làm đúng ngay từ đầu)
 
