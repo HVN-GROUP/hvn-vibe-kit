@@ -70,6 +70,13 @@ Giao diện gọn và sáng như Linear (linear.app); bảng cơ hội giống b
   cài thư viện biểu đồ.
 - **Phản hồi thao tác:** lưu xong hiện thông báo nhỏ góc màn hình (`sonner`), đang tải hiện khung xám (`Skeleton`), thao tác xoá hay
   khoá tài khoản hỏi lại bằng hộp thoại. Biểu tượng dùng `lucide-react`.
+- **Chuyển động** dùng hiệu ứng có sẵn của shadcn (thư viện `tw-animate-css`, lệnh khởi tạo shadcn đã cài), không cài thư viện
+  chuyển động riêng như framer-motion. Nội dung trang hiện bằng `animate-in fade-in slide-in-from-bottom-2 duration-300`; menu, hộp
+  thoại, ngăn kéo, thông báo dùng hiệu ứng mở và đóng sẵn của thành phần shadcn; thẻ và hàng bảng đổi nền, bóng bằng
+  `transition-colors` hoặc `transition-shadow` 150 ms khi rê chuột; thẻ Kanban đang kéo `rotate-2 scale-105 shadow-lg`, thả xong
+  trượt về chỗ mới; thanh biểu đồ mọc dần bằng `transition-[height]` 500 ms; danh sách tải xong hiện lần lượt (trễ 30 ms mỗi dòng,
+  tối đa 10 dòng). Mọi chuyển động ngắn (150–300 ms, biểu đồ 500 ms) và tắt khi máy bật giảm chuyển động
+  (`motion-reduce:animate-none motion-reduce:transition-none`).
 - **Chữ:** toàn bộ tiếng Việt, tiền ghi gọn ("45 triệu", "1,2 tỷ"), ngày `dd/mm/yyyy`. Nút ghi rõ việc sẽ làm ("Lưu khách hàng").
 - Thành phần shadcn cần thêm: `sidebar`, `breadcrumb`, `card`, `table`, `badge`, `button`, `input`, `select`, `dropdown-menu`,
   `dialog`, `alert-dialog`, `sheet`, `avatar`, `skeleton`, `sonner`, `tooltip`, `separator`, `tabs`.
