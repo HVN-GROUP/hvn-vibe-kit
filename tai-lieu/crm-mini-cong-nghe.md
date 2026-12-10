@@ -106,6 +106,8 @@ Giao diện gọn và sáng như Linear (linear.app); bảng cơ hội giống b
 11. Thành phần chạy trên trình duyệt (`"use client"`, ví dụ bảng kéo thả) không được import tệp có mã database. Danh mục dùng chung
     (giai đoạn, trạng thái, vai trò) để ở tệp riêng chỉ có hằng số, ví dụ `src/lib/danh-muc.ts`; build báo lỗi kéo theo `pg`, `pglite`
     vào trình duyệt là đang import nhầm.
+12. Mã lưu dạng chữ mà chứa số (mã khách "1", "10", "2") thì database xếp theo chữ cái: 1, 10, 11, 2. Sắp xếp theo độ dài mã
+    rồi mới theo mã (thêm `length(ma)` vào đầu `orderBy`), hoặc lưu mã số bằng cột số nguyên.
 
 ---
 
