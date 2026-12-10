@@ -21,7 +21,7 @@ AI (deploy, `security_check`, tạo database, đọc log). Mọi cấu hình ph�
 ## Công nghệ (đã chọn, không đổi)
 
 Cài đúng các bản dưới (ghi chính xác số bản trong `package.json`, không dùng `^`), đã chạy thử cùng nhau. Các thư viện chạy trong app
-không có cảnh báo lỗ hổng (`npm audit`, 10/12/2026). `drizzle-kit` chỉ dùng lúc làm app, đặt ở `devDependencies`; nó kéo theo một bản
+không có cảnh báo lỗ hổng (`npm audit`, 10/12/2026; shadcn/ui và dnd-kit chạy thử cùng Next.js 16.5 ngày 10/12, build đạt). `drizzle-kit` chỉ dùng lúc làm app, đặt ở `devDependencies`; nó kéo theo một bản
 `esbuild` cũ có cảnh báo mức trung bình về máy chủ phát triển của esbuild, không chạy trong app trên Vibe Hosting, nên giữ nguyên, không
 hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`.
 
@@ -29,7 +29,10 @@ hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`
 |---|---|---|
 | `next`, `eslint-config-next` | 16.5.0 | App Router, TypeScript, Server Actions |
 | `react`, `react-dom` | 19.3.1 | Giao diện |
-| `tailwindcss`, `@tailwindcss/postcss` | 4.3.3 | Giao diện viết thẳng bằng Tailwind, không cài thêm bộ thành phần giao diện |
+| `tailwindcss`, `@tailwindcss/postcss` | 4.3.3 | Kiểu dáng giao diện |
+| `shadcn` | 4.24.1 | Bộ thành phần giao diện mặc định (https://ui.shadcn.com): nút, thẻ, bảng, ô nhập, menu, hộp thoại. Khởi tạo bằng `npx shadcn@4.24.1 init -d -y -b radix`, thêm thành phần bằng `npx shadcn@4.24.1 add <tên>`; mã thành phần nằm ở `components/ui/`, sửa được như mã của app |
+| `radix-ui` | 1.8.4 | Nền của các thành phần shadcn (lệnh khởi tạo tự cài) |
+| `@dnd-kit/core`, `@dnd-kit/utilities` | 6.3.1 / 3.2.2 | Kéo thả thẻ trên bảng cơ hội (Kanban) |
 | `drizzle-orm` / `drizzle-kit` | 0.45.4 / 0.31.11 | Database; drizzle-kit (`devDependencies`) sinh migration, app tự chạy migration khi khởi động |
 | `@electric-sql/pglite` | 0.6.1 | Database trên máy khi chưa có `DATABASE_URL` |
 | `pg` | 8.23.1 | PostgreSQL của Vibe Hosting khi có `DATABASE_URL` |
@@ -39,8 +42,8 @@ hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`
 
 - Tài khoản lấy từ sheet "Nhân viên", mật khẩu chung lấy từ biến `SEED_PASSWORD` (chỉ cho dữ liệu thử).
 - Tạo dự án ngay trong thư mục này bằng cách tự viết `package.json` và các tệp cần thiết. Không chạy `create-next-app` (lệnh đó đòi thư
-  mục trống và tự sinh `AGENTS.md` đè lên tệp bối cảnh). Cài thư viện bằng `npm install --prefer-offline`: máy đã tải sẵn các thư viện
-  trên lúc chuẩn bị, nên cài nhanh cả khi mạng yếu.
+  mục trống và tự sinh `AGENTS.md` đè lên tệp bối cảnh). Cài đúng các bản ở bảng trên.
+- Giao diện dựng bằng thành phần shadcn/ui, không tự viết lại nút, bảng, menu, hộp thoại.
 
 ## Bẫy đã biết (đã gặp khi dựng thử, làm đúng ngay từ đầu)
 
@@ -58,6 +61,12 @@ hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`
 7. Mở bản ghi của người khác bằng mã trên đường link thì trả trang "Không có quyền", không lộ dữ liệu.
 8. Better Auth tạm chặn khi đăng nhập nhiều lần liên tiếp (chống dò mật khẩu). Giữ nguyên giới hạn này, không tắt. Khi tự kiểm trên
    máy, đổi qua lại nhiều tài khoản mà bị chặn thì chờ khoảng một phút rồi thử lại, hoặc dùng phiên đăng nhập đã có.
+9. shadcn bản 4 mặc định dựng trên Base UI, không có thuộc tính `asChild` như phần lớn ví dụ trên mạng: luôn khởi tạo với `-b radix`
+   (kiểu `radix-nova`). Gặp lỗi kiểu "Property 'asChild' does not exist" là đang dùng nhầm Base UI.
+10. Bảng cơ hội kéo thả bằng `@dnd-kit/core`: mỗi cột là vùng thả (`useDroppable`), mỗi thẻ kéo được (`useDraggable`); thả xong gọi
+    server action đổi giai đoạn, máy chủ kiểm quyền và ghi ai đổi, lúc nào, không tin giai đoạn gửi lên từ trình duyệt. Dùng
+    `PointerSensor` có `activationConstraint: { distance: 6 }` để bấm nút trên thẻ không bị hiểu là kéo. Giữ menu **Chuyển sang** trên
+    thẻ cho điện thoại và người dùng bàn phím.
 
 ---
 
