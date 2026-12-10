@@ -46,6 +46,34 @@ hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`
   mục trống và tự sinh `AGENTS.md` đè lên tệp bối cảnh). Cài đúng các bản ở bảng trên.
 - Giao diện dựng bằng thành phần shadcn/ui, không tự viết lại nút, bảng, menu, hộp thoại.
 
+## Giao diện: phong cách Linear, bảng cơ hội kiểu Pipedrive
+
+Giao diện gọn và sáng như Linear (linear.app); bảng cơ hội giống bảng giao dịch của Pipedrive. Dựng bằng thành phần shadcn/ui, theo
+đúng các quy tắc dưới, không tự chế kiểu riêng.
+
+- **Khung trang:** thanh bên trái dùng khối `npx shadcn@4.24.1 add sidebar-07` (thu gọn thành biểu tượng, trên điện thoại thành menu):
+  logo chữ "CRM Mini", các mục Tổng quan, Lead, Khách hàng, Cơ hội, Báo cáo, Thành viên (mục nào không có quyền thì ẩn), dưới cùng là
+  người đang đăng nhập (avatar chữ cái đầu, tên, vai trò, nút Đăng xuất). Đầu trang: đường dẫn (breadcrumb) và nút thao tác chính ở góc
+  phải. Trang đăng nhập dùng khối `login-03`.
+- **Màu và chữ:** nền trang `#FAFAFA`, thẻ và bảng nền trắng, viền mảnh `#EAEAEA`, chữ chính `#1F1F1F`, chữ phụ `#6B6B6B`. Một màu
+  nhấn duy nhất `#EA4445` cho nút chính, mục đang chọn, số quan trọng; không tô màu đậm cả mảng lớn. Font Inter qua `next/font`,
+  số tiền và số đếm dùng `tabular-nums`. Bo góc 8 px, bóng rất nhẹ, khoảng cách rộng rãi; tiêu đề trang 24 px đậm vừa.
+- **Trạng thái bằng nhãn màu nhạt** (`Badge` nền nhạt, chữ đậm cùng màu): Mới xám, Đã liên hệ hoặc Đang tư vấn xanh dương, Đã báo giá
+  vàng hổ phách, Đã chốt hoặc Chuyển thành khách xanh lá, Không phù hợp hoặc Mất đỏ nhạt.
+- **Bảng danh sách** (Lead, Khách hàng, Thành viên): thanh trên có ô tìm và bộ lọc bên trái, nút chính bên phải; tiêu đề cột chữ nhỏ
+  xám, hàng cao khoảng 44 px, rê chuột thì hàng sáng nhẹ, thao tác từng dòng gom vào menu "⋯". Danh sách trống thì có câu giải thích
+  và nút tạo mới.
+- **Bảng cơ hội kiểu Pipedrive:** mỗi cột nền xám nhạt, đầu cột ghi tên giai đoạn, số thẻ và tổng giá trị (ví dụ "Đã báo giá · 4 ·
+  180 triệu"). Thẻ nền trắng: tên khách đậm, giá trị cơ hội, avatar chữ cái người phụ trách, ngày hẹn gọi lại (quá hẹn thì chữ đỏ),
+  menu **Chuyển sang** ở góc. Lúc kéo, thẻ nghiêng nhẹ và nổi bóng (`DragOverlay`); cột đang được thả vào thì viền màu nhấn.
+- **Tổng quan và Báo cáo:** hàng thẻ chỉ số (số lớn, nhãn nhỏ, ô biểu tượng nền nhạt), dưới là biểu đồ thanh vẽ bằng HTML và CSS, không
+  cài thư viện biểu đồ.
+- **Phản hồi thao tác:** lưu xong hiện thông báo nhỏ góc màn hình (`sonner`), đang tải hiện khung xám (`Skeleton`), thao tác xoá hay
+  khoá tài khoản hỏi lại bằng hộp thoại. Biểu tượng dùng `lucide-react`.
+- **Chữ:** toàn bộ tiếng Việt, tiền ghi gọn ("45 triệu", "1,2 tỷ"), ngày `dd/mm/yyyy`. Nút ghi rõ việc sẽ làm ("Lưu khách hàng").
+- Thành phần shadcn cần thêm: `sidebar`, `breadcrumb`, `card`, `table`, `badge`, `button`, `input`, `select`, `dropdown-menu`,
+  `dialog`, `alert-dialog`, `sheet`, `avatar`, `skeleton`, `sonner`, `tooltip`, `separator`, `tabs`.
+
 ## Bẫy đã biết (đã gặp khi dựng thử, làm đúng ngay từ đầu)
 
 1. `next.config.ts` đặt `agentRules: false` và `experimental: { agentUpgrade: false }` (không để `next dev` sửa tệp này hay hỏi nâng
