@@ -13,8 +13,9 @@ AI (deploy, `security_check`, tạo database, đọc log). Mọi cấu hình ph�
 - Node.js 24. Vibe Hosting chạy `npm run build` rồi `npm start`; `npm start` là `next start -H 0.0.0.0`.
 - Database: PostgreSQL của Vibe Hosting qua biến `DATABASE_URL` (hệ thống tự điền khi gắn database vào app). Trên máy, chưa có
   `DATABASE_URL` thì dùng PGlite lưu ở thư mục `.data/`. Cùng một mã chạy được cả hai.
-- Bí mật (`BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `SEED_PASSWORD`) chỉ người dùng đặt, ở tab "Biến môi trường" trên Vibe Hosting và
-  trong tệp `.env` trên máy. Viết `.env.example` liệt kê tên biến kèm giải thích, không có giá trị thật.
+- Biến môi trường (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `SEED_PASSWORD`): lần đầu đưa lên, skill `dua-len` tự tạo
+  database và đặt các biến trên Vibe Hosting (giá trị bí mật sinh ngẫu nhiên, để ở chế độ bí mật). Trên máy dùng tệp `.env`. Viết
+  `.env.example` liệt kê tên biến kèm giải thích, không có giá trị thật. Không ghi giá trị bí mật vào mã, Git hay câu trả lời.
 - Gói Dùng thử: mỗi app 256 MB RAM. Không thêm dịch vụ chạy nền, không thư viện nặng.
 - Không đổi sang nền tảng khác (Vercel, Netlify, Docker, máy chủ riêng) khi người dùng chưa yêu cầu.
 

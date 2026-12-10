@@ -23,7 +23,8 @@ Giữ tệp ngắn, dưới khoảng 100 dòng: tệp dài thì tốn hạn mứ
 
 - App chạy thật trên Vibe Hosting của HVN GROUP (https://hvn.vn/vibe-hosting), đưa lên qua kết nối `hvn-vibe-<tên dự án>` trong công
   cụ AI. Cấu hình phải chạy được trên đó ngay từ bước đầu: Node.js 24, `npm start` nghe trên `0.0.0.0`, database PostgreSQL qua biến
-  `DATABASE_URL`, bí mật chỉ người dùng đặt ở tab "Biến môi trường", gói Dùng thử 256 MB RAM.
+  `DATABASE_URL`, biến môi trường do skill `dua-len` tự đặt lần đầu (bí mật sinh ngẫu nhiên, không ghi vào mã hay Git), gói Dùng thử
+  256 MB RAM.
 - Không đổi sang nền tảng khác khi người dùng chưa yêu cầu.
 
 ## Đã có sẵn, không làm lại
