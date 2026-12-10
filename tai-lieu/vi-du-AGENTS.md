@@ -1,6 +1,6 @@
 # Đơn nghỉ phép: hướng dẫn cho trợ lý AI
 
-<!-- Ví dụ AGENTS.md đã điền đủ, cho một app dựng từ bản sao thư mục bo-khung. Đặt cạnh CLAUDE.md mẫu (dòng @AGENTS.md và quy tắc nền tảng Vibe Hosting). -->
+<!-- Ví dụ AGENTS.md đã điền đủ, cho một app do AI dựng từ dữ liệu của phòng hành chính. Đặt cạnh CLAUDE.md mẫu (dòng @AGENTS.md và quy tắc nền tảng Vibe Hosting). -->
 
 ## Về app này
 
@@ -14,8 +14,7 @@
 ## Đã có sẵn, không làm lại
 
 - Đăng nhập, hai vai trò (Trưởng phòng, Nhân viên), kiểm quyền, nhật ký thao tác, xoá mềm, giao diện tiếng Việt, cấu hình Vibe Hosting:
-  lấy nguyên từ bộ khung CRM Mini. Không sửa `src/lib/auth.ts`, `src/lib/access.ts`; trong `src/lib/roles.ts` chỉ đã đổi tên hiển thị
-  "Nhân viên kinh doanh" thành "Nhân viên".
+  đã được xây cho app này. Chỉ sửa phần đăng nhập và kiểm quyền sau khi người dùng duyệt.
 - Bảng `leave_request` (đơn nghỉ) và `leave_balance` (ngày phép mỗi năm) trong `src/db/schema.ts`. Không đổi tên cột.
 
 ## Bản đồ mã (đọc đúng tệp cần, không đọc cả thư mục)

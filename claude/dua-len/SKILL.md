@@ -1,6 +1,6 @@
 ---
 name: dua-len
-description: "Bước 8 của vòng 8 bước làm app bằng AI (HVN Vibe Kit của HVN GROUP). Đưa app lên Vibe Hosting qua kết nối hvn-vibe - lưu mốc Git, chạy security_check, deploy, đọc log khởi động, đưa đường link để người dùng kiểm lại và ghi cách quay lại bản cũ vào docs/dua-len.md. Dùng sau khi đã soát lỗi."
+description: "Bước 8 của vòng 8 bước làm app bằng AI (HVN Vibe Kit của HVN GROUP). Đưa app lên Vibe Hosting qua kết nối hvn-vibe - lưu mốc Git, chạy security_check, deploy, tự tạo database và biến môi trường lần đầu, đọc log khởi động, đưa đường link để người dùng kiểm lại và ghi cách quay lại bản cũ vào docs/dua-len.md. Dùng sau khi đã soát lỗi."
 disable-model-invocation: true
 ---
 
@@ -26,10 +26,17 @@ Người dùng là người làm nghiệp vụ, không phải lập trình viên
    lại lệnh kiểm, lưu mốc mới, quét lại. Không sửa được thì dừng và giải thích.
 3. **Deploy** thư mục app thành app đã chọn. Chờ build xong. Build lỗi thì đọc đúng phần lỗi, nói nguyên nhân, sửa, deploy lại;
    lỗi lặp lại lần thứ hai thì dừng và hỏi người dùng.
-4. **Lần đầu đưa lên**: app có thể báo "App chưa cài đặt xong" vì chưa có database và biến môi trường. Kết nối có quyền tạo
-   database thì tạo database PostgreSQL và gắn vào app. Biến bí mật (khoá ký đăng nhập, mật khẩu) **chỉ người dùng đặt** trên trang
-   Vibe Hosting: liệt kê tên biến app cần (xem `.env.example` hoặc README của app, chỉ đọc tên, không đọc giá trị), chỉ đường tới
-   bước 4 của `4-huong-dan-deploy.md`, rồi chờ người dùng báo đã đặt xong và đã khởi động lại app.
+4. **Lần đầu đưa lên: tự cài database và biến môi trường**, người dùng không phải làm gì trên trang Vibe Hosting:
+   - Database: app cần PostgreSQL thì gọi `db_create` (engine `postgresql`, tên theo tên app, thay gạch ngang bằng gạch dưới), rồi
+     `env_set` biến `DATABASE_URL` bằng `from_database`; AI không thấy mật khẩu database.
+   - Biến không bí mật (ví dụ `BETTER_AUTH_URL` = `https://<tên app>.hvn.cx`): `env_set` với `secret: false`.
+   - Biến bí mật app cần (xem `.env.example` hoặc README, chỉ đọc tên): sinh giá trị ngẫu nhiên bằng lệnh trên máy (khoá ký đăng nhập
+     dài 32 byte trở lên; mật khẩu tài khoản mẫu 16 ký tự chữ và số), đưa thẳng vào `env_set` với `secret: true`. Không viết giá trị
+     khoá ký vào câu trả lời hay tệp nào. Riêng mật khẩu tài khoản mẫu (ví dụ `SEED_PASSWORD`) thì báo người dùng một lần để đăng
+     nhập trên link thật, dặn lưu vào trình quản lý mật khẩu; không dùng lại mật khẩu thử trên máy.
+   - Gọi `deploy_start` với `source=latest` để app nhận biến mới, chờ khởi động xong.
+   - Kết nối báo thiếu quyền (`db:write`, `env:write`): nói rõ thiếu quyền nào, nhắc người dùng tạo lại lệnh cài trên trang Vibe
+     Hosting có tích **Tạo database**, hoặc làm tay theo bước 3, 4 của `4-huong-dan-deploy.md`, rồi chờ người dùng báo xong.
 5. **Đọc log khởi động** qua kết nối: chỉ báo các dòng khởi động và dòng lỗi, không in cả log.
 6. **Đưa đường link** và 2–3 việc người dùng tự kiểm trên link thật, ví dụ đăng nhập bằng tài khoản nhân viên rồi thử mở dữ liệu
    của người khác.
@@ -45,7 +52,8 @@ nhận dữ liệu khách thật thì nhắc đi hết `checklist-10-diem.md`.
 
 ## Không làm
 
-- Không đọc, không in giá trị trong `.env` hay biến môi trường trên Vibe Hosting; không xin người dùng dán khoá vào khung chat.
+- Không đọc, không in giá trị trong `.env` hay biến môi trường đã có trên Vibe Hosting; không xin người dùng dán khoá vào khung chat.
+- Không ghi giá trị bí mật vừa sinh vào mã, Git hay `docs/`.
 - Không xoá app, database hay dữ liệu trên Vibe Hosting.
 - Không deploy khi `security_check` còn lỗi Nghiêm trọng hoặc Cao.
 

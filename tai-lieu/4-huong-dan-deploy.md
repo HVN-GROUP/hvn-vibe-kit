@@ -8,20 +8,21 @@ học, nơi đó là Vibe Hosting của HVN GROUP.
 
 ## Cần có trước
 
-- App đã chạy ổn trên máy và đã kiểm đạt theo `docs/de-bai.md`.
-- Tài khoản Vibe Hosting: trong buổi học là tài khoản in trên thẻ bàn; ngoài buổi học thì đăng ký dùng thử miễn phí ở
-  https://hvn.vn/vibe-hosting (gói Dùng thử: 2 app, mỗi app 256 MB RAM, 1 database PostgreSQL, địa chỉ `*.hvn.cx`).
-- Đã soát lỗi trước khi đưa lên (câu lệnh ở mục 4 của `3-cau-lenh-mau.md`).
+- App đã chạy ổn trên máy và đã kiểm đạt các bước 1–4 trong `2-so-tay-thuc-hanh.md`.
+- Tài khoản Vibe Hosting do bạn tự đăng ký ở https://hvn.vn/vibe-hosting bằng nút **Dùng thử miễn phí 3 ngày** (mỗi người một lần dùng thử).
+- Đã kết nối Vibe Hosting ở phần chuẩn bị thực hành, trước khi xây app. Trước khi đưa lên, chạy skill `/soat-loi` (Codex: `$soat-loi`).
 
 ## Tổng quan 6 bước
+
+Bước 1 thực hiện ở phút 30–42, trước khi xây app. Bước 2–6 thực hiện sau câu lệnh 4.
 
 | Bước | Việc | Ai làm |
 |---|---|---|
 | 1 | Nối công cụ AI với dự án Vibe Hosting (một lần cho mỗi máy) | Bạn, trên trang Vibe Hosting và trong công cụ AI |
 | 2 | Tải mã lên, tạo app | AI, hoặc bạn tải thư mục lên trang web |
-| 3 | Tạo database PostgreSQL và nối vào app | AI làm được nếu token có quyền **Tạo database**; không thì bạn bấm hai nút |
-| 4 | Đặt 3 biến môi trường | **Chỉ bạn**, trên trang Vibe Hosting |
-| 5 | Khởi động lại app, xem log | Bạn bấm nút; AI đọc log giúp được |
+| 3 | Tạo database PostgreSQL và nối vào app | AI, khi token có quyền **Tạo database**; không thì bạn bấm hai nút |
+| 4 | Đặt 3 biến môi trường | AI tự đặt và báo bạn mật khẩu tài khoản mẫu; token thiếu quyền thì bạn đặt trên trang |
+| 5 | Khởi động lại app, xem log | AI |
 | 6 | Mở link, đăng nhập, kiểm lại | Bạn |
 
 Lần đầu mất khoảng 10 phút. Các lần sau chỉ cần bước 2 và bước 6.
@@ -33,7 +34,7 @@ thư mục trên máy đó.
 
 ### 1.1 Tạo token trên trang Vibe Hosting
 
-1. Đăng nhập Vibe Hosting (trong buổi học: tài khoản trên thẻ bàn), mở dự án, chọn tab **AI agent**.
+1. Mở https://hvn.vn/vibe-hosting, bấm **Dùng thử miễn phí 3 ngày**, tự đăng ký tài khoản, tạo dự án, rồi mở tab **AI agent**.
 2. Ở khung **Để AI deploy giúp bạn**, gõ **Tên gợi nhớ**, ví dụ "Laptop workshop".
 3. Mở **Cho AI làm thêm (không bắt buộc)**, tích **Tạo database**.
 4. Bấm **Tạo lệnh cài cho AI**. Ở ô **Công cụ AI bạn dùng**, chọn đúng công cụ; ở ô **Máy tính của bạn**, chọn hệ điều hành.
@@ -47,7 +48,7 @@ Tên kết nối có dạng `hvn-vibe-<tên dự án>`, ví dụ `hvn-vibe-crm-l
 
 **ChatGPT Desktop (Codex)**
 
-1. Mở tệp `~/.codex/config.toml` bằng trình soạn thảo. Trên Windows là `%USERPROFILE%\.codex\config.toml`. Chưa có tệp thì tạo
+1. Chạy lệnh cài trong Terminal mà trang Vibe Hosting đưa ra, hoặc mở tệp `~/.codex/config.toml` bằng trình soạn thảo. Trên Windows là `%USERPROFILE%\.codex\config.toml`. Chưa có tệp thì tạo
    mới.
    - macOS: trong Finder bấm ⌘ Shift G rồi dán đường dẫn.
    - Windows: dán đường dẫn vào thanh địa chỉ của File Explorer.
@@ -70,17 +71,9 @@ Quay lại trang Vibe Hosting và bấm **Xong, ẩn lệnh**.
 
 ## Bước 2. Tải mã lên
 
-Chọn một trong ba cách. Cả ba đều tự bỏ `node_modules`, `.git`, tệp `.env` và thư mục `.data/` (theo `.gitignore` của bộ khung),
-nên mật khẩu và dữ liệu thử trên máy không bị tải lên.
+Chọn một trong ba cách. Trước khi tải mã, kiểm tệp `.env`, `node_modules`, `.git` và `.data/` không nằm trong gói tải lên; không đưa mật khẩu và dữ liệu thử trên máy lên mạng.
 
-**Cách A. Nhờ AI (khuyên dùng).** Mở công cụ AI ở thư mục app và dán:
-
-```text
-Dùng hvn-vibe-<tên dự án> chạy security_check rồi deploy thư mục này thành app tên crm-<tên bạn>.
-Sửa lỗi Nghiêm trọng và Cao trước khi deploy, kể lại đã sửa gì. Không đọc và không in giá trị trong tệp .env.
-```
-
-AI tự kiểm bảo mật, tải mã lên, chờ build xong rồi đưa bạn đường link. Lần build đầu mất vài phút.
+**Cách A. Dùng skill (khuyên dùng).** Mở công cụ AI ở `crm-mini`, gõ `/soat-loi` rồi `/dua-len crm-<tên bạn>` (Codex: `$soat-loi`, `$dua-len crm-<tên bạn>`). Đọc kết quả soát lỗi, sửa lỗi Nghiêm trọng và Cao, rồi để skill đưa app lên và trả link. Không đọc hoặc in giá trị `.env`. Lần build đầu mất vài phút.
 
 **Cách B. Tải thư mục trên trang web.** Ở trang dự án, tab **Ứng dụng**, bấm **Thêm ứng dụng**, giữ **Tải mã nguồn lên**, bấm
 **Chọn thư mục** và chọn thư mục app. Gõ **Tên ứng dụng**, thấy **Tên dùng được** thì bấm **Tạo và deploy**.
@@ -104,7 +97,7 @@ có dòng `DATABASE_URL` ghi "Tự điền từ database" là xong.
 
 Tự làm thì:
 
-1. Mở trang app. Dải vàng gợi ý tạo database (vì bộ khung có tệp `docker-compose.yml`). Bấm **Tạo database PostgreSQL**, đặt tên
+1. Mở trang app. Nếu app chưa có database, bấm **Tạo database PostgreSQL**, đặt tên
    `crm_mini`, bấm **Tạo database**. Khoảng 15 giây sau, database báo **ĐANG CHẠY**.
 2. Bấm **Dùng cho ứng dụng**, chọn **đúng app** vừa tạo, giữ tên biến `DATABASE_URL`, bấm **Lưu biến**.
 
@@ -112,7 +105,9 @@ Bạn không phải chép mật khẩu database. Hệ thống tự điền, và 
 
 ## Bước 4. Đặt 3 biến môi trường
 
-Đây là bước duy nhất AI không làm thay, vì các giá trị này là bí mật. Mở tab **Biến môi trường** của app, bấm **Thêm biến môi
+Skill `dua-len` tự làm bước này: đặt `BETTER_AUTH_URL`, sinh ngẫu nhiên `BETTER_AUTH_SECRET` và `SEED_PASSWORD`, giữ ở chế độ bí mật
+(đặt xong không ai đọc lại được trên trang), rồi báo bạn mật khẩu `SEED_PASSWORD` một lần để đăng nhập. Lưu mật khẩu này vào trình
+quản lý mật khẩu. Chỉ khi AI báo token thiếu quyền thì bạn tự đặt: mở tab **Biến môi trường** của app, bấm **Thêm biến môi
 trường** cho từng biến, **giữ tích ô Bí mật**:
 
 | Tên biến | Giá trị | Cách lấy |
@@ -133,7 +128,7 @@ Không có Terminal thì dùng trình tạo mật khẩu của trình duyệt ho
 
 1. Sau khi lưu biến, dải vàng nhắc "Biến đã đổi nhưng ứng dụng chưa dùng". Bấm **Khởi động lại app** và xác nhận.
 2. Khi khung tiến độ báo **Đã xong**, mở tab **Log**, chọn **Log chạy**. App đúng thì có các dòng bắt đầu bằng `[khoi-dong]`, ví
-   dụ "Đã nhập từ Excel: 30 khách hàng, 20 cơ hội, 24 ghi chú".
+   dụ "Đã nhập từ Excel: 6 nhân viên, 15 lead, 30 khách hàng, 20 cơ hội, 24 ghi chú".
 
 Khi khởi động lần đầu, app tự tạo bảng trong database, tạo 6 tài khoản mẫu và nhập dữ liệu từ tệp Excel. Khởi động lại các lần sau
 không nhập trùng.
@@ -155,7 +150,7 @@ Mở thêm trên điện thoại (quét QR link hoặc gõ link) để thấy ap
 
 1. Sửa và kiểm đạt trên máy.
 2. Lưu một mốc Git (câu lệnh mẫu mục 3 của `3-cau-lenh-mau.md`).
-3. Deploy lại bằng đúng cách đã dùng ở bước 2. Database và biến môi trường giữ nguyên, không làm lại bước 3, 4.
+3. Chạy `/soat-loi` rồi `/dua-len` (Codex: `$soat-loi`, `$dua-len`) để đưa bản mới lên. Database và biến môi trường giữ nguyên, không làm lại bước 3, 4.
 
 Nếu bạn đã thêm bảng hoặc cột (có tệp mới trong thư mục `drizzle/`), app tự cập nhật database khi khởi động. Dữ liệu cũ giữ nguyên.
 

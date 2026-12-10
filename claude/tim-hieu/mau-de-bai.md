@@ -4,7 +4,7 @@
 Mẫu đề bài cho một app nội bộ. Điền từng mục bằng lời của bạn, ngắn gọn. Có thể nhờ AI điền giúp bằng câu lệnh
 "Tìm hiểu" trong 3-cau-lenh-mau.md, nhưng phải tự đọc lại và sửa cho đúng việc của phòng mình.
 Mục quan trọng nhất là "Kiểm như thế nào": viết xong mục đó rồi mới bảo AI làm.
-Ví dụ đầy đủ: docs/de-bai.md trong thư mục bo-khung (CRM Mini).
+Bạn có thể tạo đề bài mới từ tệp dữ liệu của phòng mình.
 -->
 
 ## Vấn đề hiện nay

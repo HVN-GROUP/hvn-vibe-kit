@@ -28,7 +28,7 @@ Giữ tệp ngắn, dưới khoảng 100 dòng: tệp dài thì tốn hạn mứ
 
 ## Đã có sẵn, không làm lại
 
-<!-- Những phần app đã có và AI không được làm lại hay sửa khi chưa hỏi. App chép từ bộ khung thì chép mục này từ AGENTS.md của bộ khung. -->
+<!-- Những phần app đã có và AI không được làm lại hay sửa khi chưa hỏi. Nếu app đã được xây, ghi những phần có sẵn ở đây; app mới từ Excel thì để trống. -->
 
 - <ví dụ: đăng nhập, hai vai trò, kiểm quyền, nhật ký thao tác, xoá mềm, giao diện tiếng Việt, cấu hình Vibe Hosting>
 
