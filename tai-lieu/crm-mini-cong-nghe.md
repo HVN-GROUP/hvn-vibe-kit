@@ -108,6 +108,8 @@ Giao diện gọn và sáng như Linear (linear.app); bảng cơ hội giống b
     vào trình duyệt là đang import nhầm.
 12. Mã lưu dạng chữ mà chứa số (mã khách "1", "10", "2") thì database xếp theo chữ cái: 1, 10, 11, 2. Sắp xếp theo độ dài mã
     rồi mới theo mã (thêm `length(ma)` vào đầu `orderBy`), hoặc lưu mã số bằng cột số nguyên.
+13. Thẻ `Card` kiểu `radix-nova` vẽ khung bằng `ring-1`, không phải `border`: muốn bỏ khung thì dùng `ring-0`, `border-0` không có
+    tác dụng. Thẻ còn khung thì giữ khoảng đệm sẵn có, không đặt `px-0` cho `CardHeader`, `CardContent` (chữ sẽ dính sát khung).
 
 ---
 
