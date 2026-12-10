@@ -1,6 +1,6 @@
 # Đơn nghỉ phép: hướng dẫn cho trợ lý AI
 
-<!-- Ví dụ AGENTS.md đã điền đủ, cho một app dựng từ bản sao thư mục bo-khung. Đặt cạnh CLAUDE.md có một dòng @AGENTS.md. -->
+<!-- Ví dụ AGENTS.md đã điền đủ, cho một app dựng từ bản sao thư mục bo-khung. Đặt cạnh CLAUDE.md mẫu (dòng @AGENTS.md và quy tắc nền tảng Vibe Hosting). -->
 
 ## Về app này
 

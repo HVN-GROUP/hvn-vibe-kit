@@ -30,7 +30,8 @@ Người dùng là người làm nghiệp vụ, không phải lập trình viên
 4. **Khởi tạo bối cảnh dự án** khi thư mục gốc chưa có `AGENTS.md`: tạo `AGENTS.md` theo mẫu `mau-agents.md` nằm cùng thư mục với
    skill này. Điền mục "Về app này" bằng chính các câu trả lời ở bước 2, không hỏi thêm. Thư mục đã có mã thì đọc `package.json` và cây
    thư mục (không đọc `node_modules`, `.next`) để điền "Đã có sẵn", "Bản đồ mã", "Lệnh"; chưa có mã thì để trống ba mục đó. Xoá các
-   dòng chú thích `<!-- -->`, giữ tệp dưới khoảng 100 dòng. Tạo thêm `CLAUDE.md` chỉ có một dòng `@AGENTS.md`. Đã có `AGENTS.md` hoặc
+   dòng chú thích `<!-- -->`, giữ tệp dưới khoảng 100 dòng. Tạo thêm `CLAUDE.md` theo mẫu `mau-claude.md` cùng thư mục với
+   skill này (dòng `@AGENTS.md` và quy tắc nền tảng triển khai là Vibe Hosting). Đã có `AGENTS.md` hoặc
    `CLAUDE.md` thì không ghi đè, chỉ nói mục nào còn thiếu so với mẫu.
 5. Tóm tắt đề bài trong 5 dòng và chỉ ra chỗ người dùng nên tự đọc lại (thường là bảng "Ai dùng" và "Kiểm như thế nào"). Vừa tạo
    `AGENTS.md` thì nói thêm một câu: tệp này cho AI biết app là gì ở mọi phiên sau, mỗi lần AI làm sai điều quan trọng thì thêm một

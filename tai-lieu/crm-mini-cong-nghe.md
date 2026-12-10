@@ -1,0 +1,51 @@
+# CRM Mini: công nghệ, nền tảng triển khai và bẫy đã biết
+
+Tệp này dùng cho câu lệnh "Khởi tạo bối cảnh dự án" của workshop Vibe Coding (HVN GROUP): AI chép ba mục dưới vào `AGENTS.md`
+của app CRM Mini, để mọi học viên dựng app trên cùng một nền công nghệ đã chạy thử và tránh các lỗi đã gặp. Đã chạy thử từ thư mục
+chỉ có tệp Excel ngày 10/12/2026: dựng app, đăng nhập, khách hàng có phân quyền, bảng cơ hội đều đạt, build sạch.
+
+## Nền tảng triển khai: Vibe Hosting
+
+App chạy thật trên Vibe Hosting của HVN GROUP (https://hvn.vn/vibe-hosting), đưa lên qua kết nối `hvn-vibe-<tên dự án>` trong công cụ
+AI (deploy, `security_check`, tạo database, đọc log). Mọi cấu hình phải chạy được trên Vibe Hosting ngay từ bước đầu, không để tới lúc
+đưa lên mới sửa:
+
+- Node.js 24. Vibe Hosting chạy `npm run build` rồi `npm start`; `npm start` là `next start -H 0.0.0.0`.
+- Database: PostgreSQL của Vibe Hosting qua biến `DATABASE_URL` (hệ thống tự điền khi gắn database vào app). Trên máy, chưa có
+  `DATABASE_URL` thì dùng PGlite lưu ở thư mục `.data/`. Cùng một mã chạy được cả hai.
+- Bí mật (`BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `SEED_PASSWORD`) chỉ người dùng đặt, ở tab "Biến môi trường" trên Vibe Hosting và
+  trong tệp `.env` trên máy. Viết `.env.example` liệt kê tên biến kèm giải thích, không có giá trị thật.
+- Gói Dùng thử: mỗi app 256 MB RAM. Không thêm dịch vụ chạy nền, không thư viện nặng.
+- Không đổi sang nền tảng khác (Vercel, Netlify, Docker, máy chủ riêng) khi người dùng chưa yêu cầu.
+
+## Công nghệ (đã chọn, không đổi)
+
+- Next.js 16.5.0 (App Router, TypeScript, Server Actions), React 19.3.1, Tailwind CSS 4.3.3. Giao diện viết thẳng bằng Tailwind, không
+  cài thêm bộ thành phần giao diện.
+- Database: Drizzle ORM 0.45 với `@electric-sql/pglite` 0.6 (trên máy) và `pg` 8 (khi có `DATABASE_URL`); `drizzle-kit` 0.31 sinh
+  migration, app tự chạy migration khi khởi động.
+- Đăng nhập: Better Auth 1.7 (email và mật khẩu). Tài khoản lấy từ sheet "Nhân viên", mật khẩu chung lấy từ `SEED_PASSWORD` (chỉ cho dữ
+  liệu thử).
+- Đọc Excel: `read-excel-file` 9. Không dùng `exceljs`, `xlsx` (kéo theo gói có lỗ hổng).
+- Tạo dự án ngay trong thư mục này bằng cách tự viết `package.json` và các tệp cần thiết. Không chạy `create-next-app` (lệnh đó đòi thư
+  mục trống và tự sinh `AGENTS.md` đè lên tệp này). Cài thư viện bằng `npm install --prefer-offline`: máy đã tải sẵn các thư viện trên
+  lúc chuẩn bị, nên cài nhanh cả khi mạng yếu.
+
+## Bẫy đã biết (đã gặp khi dựng thử, làm đúng ngay từ đầu)
+
+1. `next.config.ts` đặt `agentRules: false` và `experimental: { agentUpgrade: false }` (không để `next dev` sửa tệp này hay hỏi nâng
+   cấp giữa buổi), `serverExternalPackages: ["@electric-sql/pglite", "pg", "read-excel-file"]`, `poweredByHeader: false`.
+2. PGlite không tự tạo thư mục cha: tạo `.data/` (`mkdirSync(..., { recursive: true })`) trước khi mở.
+3. Hàm lấy người đang đăng nhập gọi `await headers()` ngay dòng đầu, để trang cần đăng nhập chạy theo từng lượt truy cập, không bị đóng
+   gói tĩnh lúc build. Không thêm `loading.tsx` ở nhóm trang cần đăng nhập (làm hỏng chuyển hướng ở máy chủ).
+4. Biểu mẫu gửi bằng `onSubmit` + `startTransition` gọi server action, không dùng `<form action>`: React 19 xoá trắng chữ đã nhập mỗi
+   lần gửi, kể cả khi máy chủ báo lỗi.
+5. Excel: `read-excel-file` trả ô ngày là Date lúc 00:00 UTC, nên ô chỉ có ngày lấy `YYYY-MM-DD` theo UTC; ô công thức trả `null`,
+   không nhập. Kiểm hết rồi mới nhập, trong một transaction; có lỗi thì không nhập gì và báo đúng sheet, dòng, cột. Database đã có dữ
+   liệu thì không nhập lại. Nhập cả cột mã có sẵn thì đặt lại bộ đếm mã (`setval`), để bản ghi tạo mới không trùng mã.
+6. Lúc build trên Vibe Hosting chưa có database: không kết nối database ở bước build, chỉ khi app chạy.
+7. Mở bản ghi của người khác bằng mã trên đường link thì trả trang "Không có quyền", không lộ dữ liệu.
+
+---
+
+HVN GROUP · www.hvn.vn

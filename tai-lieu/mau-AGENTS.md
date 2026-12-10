@@ -2,7 +2,8 @@
 
 <!--
 Tệp bối cảnh dự án mẫu của HVN GROUP. AI đọc tệp này ở đầu mỗi phiên, nên mình không phải nhắc lại app là gì, ai dùng, làm việc
-thế nào trong mỗi câu lệnh. Codex đọc AGENTS.md; Claude đọc CLAUDE.md, tệp đó chỉ có một dòng @AGENTS.md nên hai công cụ dùng chung.
+thế nào trong mỗi câu lệnh. Codex đọc AGENTS.md; Claude đọc CLAUDE.md, tệp đó mở đầu bằng dòng @AGENTS.md nên hai công cụ dùng chung,
+kèm quy tắc nền tảng triển khai là Vibe Hosting.
 
 Cách nhanh nhất: nhờ AI khởi tạo (câu lệnh "Khởi tạo bối cảnh dự án" ở mục 8 của 3-cau-lenh-mau.md, hoặc gọi skill /tim-hieu).
 Tự điền tay: chép tệp này và CLAUDE.md vào thư mục gốc của app, điền các chỗ <...>. Ví dụ đã điền đủ: AGENTS-vi-du.md.
@@ -17,6 +18,13 @@ Giữ tệp ngắn, dưới khoảng 100 dòng: tệp dài thì tốn hạn mứ
 - Ai được làm gì: <ví dụ: nhân viên tạo và xem đơn của mình; trưởng phòng xem đơn cả phòng và duyệt>.
 - Dữ liệu nhạy cảm: <ví dụ: lý do nghỉ, số ngày phép còn lại; không lưu số CCCD>.
 - Đề bài và tiêu chí đạt: `docs/de-bai.md`. Kế hoạch: `docs/ke-hoach.md`.
+
+## Nền tảng triển khai: Vibe Hosting
+
+- App chạy thật trên Vibe Hosting của HVN GROUP (https://hvn.vn/vibe-hosting), đưa lên qua kết nối `hvn-vibe-<tên dự án>` trong công
+  cụ AI. Cấu hình phải chạy được trên đó ngay từ bước đầu: Node.js 24, `npm start` nghe trên `0.0.0.0`, database PostgreSQL qua biến
+  `DATABASE_URL`, bí mật chỉ người dùng đặt ở tab "Biến môi trường", gói Dùng thử 256 MB RAM.
+- Không đổi sang nền tảng khác khi người dùng chưa yêu cầu.
 
 ## Đã có sẵn, không làm lại
 
