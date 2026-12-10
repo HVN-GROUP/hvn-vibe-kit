@@ -68,6 +68,9 @@ hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`
     server action đổi giai đoạn, máy chủ kiểm quyền và ghi ai đổi, lúc nào, không tin giai đoạn gửi lên từ trình duyệt. Dùng
     `PointerSensor` có `activationConstraint: { distance: 6 }` để bấm nút trên thẻ không bị hiểu là kéo. Giữ menu **Chuyển sang** trên
     thẻ cho điện thoại và người dùng bàn phím.
+11. Thành phần chạy trên trình duyệt (`"use client"`, ví dụ bảng kéo thả) không được import tệp có mã database. Danh mục dùng chung
+    (giai đoạn, trạng thái, vai trò) để ở tệp riêng chỉ có hằng số, ví dụ `src/lib/danh-muc.ts`; build báo lỗi kéo theo `pg`, `pglite`
+    vào trình duyệt là đang import nhầm.
 
 ---
 
