@@ -20,14 +20,17 @@ AI (deploy, `security_check`, tạo database, đọc log). Mọi cấu hình ph�
 
 ## Công nghệ (đã chọn, không đổi)
 
-Cài đúng các bản dưới (ghi chính xác số bản trong `package.json`, không dùng `^`), đã chạy thử cùng nhau và không có cảnh báo lỗ hổng:
+Cài đúng các bản dưới (ghi chính xác số bản trong `package.json`, không dùng `^`), đã chạy thử cùng nhau. Các thư viện chạy trong app
+không có cảnh báo lỗ hổng (`npm audit`, 10/12/2026). `drizzle-kit` chỉ dùng lúc làm app, đặt ở `devDependencies`; nó kéo theo một bản
+`esbuild` cũ có cảnh báo mức trung bình về máy chủ phát triển của esbuild, không chạy trong app trên Vibe Hosting, nên giữ nguyên, không
+hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`.
 
 | Thư viện | Bản | Dùng cho |
 |---|---|---|
 | `next`, `eslint-config-next` | 16.5.0 | App Router, TypeScript, Server Actions |
 | `react`, `react-dom` | 19.3.1 | Giao diện |
 | `tailwindcss`, `@tailwindcss/postcss` | 4.3.3 | Giao diện viết thẳng bằng Tailwind, không cài thêm bộ thành phần giao diện |
-| `drizzle-orm` / `drizzle-kit` | 0.45.4 / 0.31.11 | Database; drizzle-kit sinh migration, app tự chạy migration khi khởi động |
+| `drizzle-orm` / `drizzle-kit` | 0.45.4 / 0.31.11 | Database; drizzle-kit (`devDependencies`) sinh migration, app tự chạy migration khi khởi động |
 | `@electric-sql/pglite` | 0.6.1 | Database trên máy khi chưa có `DATABASE_URL` |
 | `pg` | 8.23.1 | PostgreSQL của Vibe Hosting khi có `DATABASE_URL` |
 | `better-auth` | 1.7.29 | Đăng nhập email và mật khẩu. Không dùng các bản 1.7 cũ hơn (bản 1.7.0 có lỗ hổng mức nghiêm trọng) |
