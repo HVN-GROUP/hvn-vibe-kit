@@ -56,6 +56,8 @@ hạ `drizzle-kit` xuống bản cũ theo gợi ý của `npm audit fix --force`
    liệu thì không nhập lại. Nhập cả cột mã có sẵn thì đặt lại bộ đếm mã (`setval`), để bản ghi tạo mới không trùng mã.
 6. Lúc build trên Vibe Hosting chưa có database: không kết nối database ở bước build, chỉ khi app chạy.
 7. Mở bản ghi của người khác bằng mã trên đường link thì trả trang "Không có quyền", không lộ dữ liệu.
+8. Better Auth tạm chặn khi đăng nhập nhiều lần liên tiếp (chống dò mật khẩu). Giữ nguyên giới hạn này, không tắt. Khi tự kiểm trên
+   máy, đổi qua lại nhiều tài khoản mà bị chặn thì chờ khoảng một phút rồi thử lại, hoặc dùng phiên đăng nhập đã có.
 
 ---
 
